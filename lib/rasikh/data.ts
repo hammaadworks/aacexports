@@ -31,12 +31,11 @@ export interface ProcessStage {
 export const RASIKH_CONFIG = {
   brandName: "RASIKH",
   legalName: "RASIKH Global Resources LLP",
-  legalNote: "Name reserved (MCA) · Incorporation in progress",
+  legalNote: "Name reserved (MCA), incorporation in progress",
   city: "Bengaluru, India",
   // Single source of truth: swap this one value when RASIKH's dedicated WhatsApp number is live.
   whatsappNumber: "919986217867",
   whatsappDisplay: "+91 99862 17867",
-  // Parent group reference (subtle footer link only, zero chrome leakage).
   parentHref: "/",
   parentLabel: "Al Ahmad Continental",
 } as const;
@@ -55,7 +54,7 @@ export const STONE_SPECIMENS: StoneSpecimen[] = [
     name: "Jet Black Granite",
     category: "Rough Block · Slab",
     origin: "Karnataka, India",
-    tagline: "Deep obsidian uniformity honed for architectural clarity and export blocks.",
+    tagline: "Tight black grain built for clean slabs and dressed export blocks.",
     finishes: ["Mirror Polished", "Honed", "Flamed"],
     formats: ["Dimensional Blocks", "20mm / 30mm Slabs", "Cut-to-Size"],
     density: "2.95 g/cm³",
@@ -69,13 +68,13 @@ export const STONE_SPECIMENS: StoneSpecimen[] = [
     name: "Kuppam Green",
     category: "Architectural Slab",
     origin: "South India",
-    tagline: "Flowing sage-emerald movement balancing organic calm with structural density.",
+    tagline: "Soft sage and green veining with dense, dependable cutting yield.",
     finishes: ["Polished", "Leathered", "Bush Hammered"],
     formats: ["Dimensional Blocks", "Gangsaw Slabs", "Monuments"],
     density: "2.72 g/cm³",
     image: "/rasikh/stone-kuppam-green.webp",
     accentHex: "#4C6B46",
-    chipBg: "#E9EFE5",
+    chipBg: "#E4ECE0",
     chipInk: "#1E3021",
   },
   {
@@ -83,7 +82,7 @@ export const STONE_SPECIMENS: StoneSpecimen[] = [
     name: "Black Galaxy",
     category: "Export Grade",
     origin: "Andhra Pradesh, India",
-    tagline: "Midnight basalt speckled with natural bronze-copper flecks that wake in daylight.",
+    tagline: "Deep black base dotted with fine bronze flecks that catch daylight.",
     finishes: ["High Gloss", "Honed", "Brushed"],
     formats: ["Rough Blocks", "Random Slabs", "Project Tiles"],
     density: "3.02 g/cm³",
@@ -123,7 +122,7 @@ export const CAPABILITY_BADGES: CapabilityBadge[] = [
   {
     id: "grading",
     label: "Block Grading",
-    detail: "Inspection before dispatch",
+    detail: "Checked before dispatch",
     icon: "shield",
   },
   {
@@ -135,42 +134,60 @@ export const CAPABILITY_BADGES: CapabilityBadge[] = [
   {
     id: "export",
     label: "Global Export",
-    detail: "Container & port readiness",
+    detail: "Container & port ready",
     icon: "ship",
   },
 ];
+
+export const MONOLITH_COMMITMENTS = [
+  {
+    code: "01",
+    title: "Wet & dry lot proof",
+    body: "High-res face photos and real block dimensions sent before you confirm.",
+  },
+  {
+    code: "02",
+    title: "Square-dressed yield",
+    body: "Blocks trimmed clean at the quarry bench for honest cubic-metre recovery.",
+  },
+  {
+    code: "03",
+    title: "Clear export handling",
+    body: "Fumigated lashing, container load photos, and direct port coordination.",
+  },
+] as const;
 
 export const PROCESS_STAGES: ProcessStage[] = [
   {
     step: "01",
     title: "Quarry Selection",
-    short: "Lot-level inspection across trusted South Indian deposits.",
+    short: "Lot checks across South Indian granite belts.",
     detail:
-      "We verify vein continuity, natural fractures, and colour consistency at the bench before any block is earmarked for your order.",
+      "We check vein flow, hairline cracks, and colour match at the bench before setting a single block aside for your order.",
     code: "HS 2516.11",
   },
   {
     step: "02",
     title: "Dressing & Grading",
-    short: "Clean rectangular faces ready for gangsaw yield.",
+    short: "Square faces ready for clean gangsaw cuts.",
     detail:
-      "Dimensional rough blocks are dressed square, measured accurately in cubic metres, photographed wet and dry, and logged for buyer sign-off.",
+      "Rough blocks are dressed straight, measured in cubic metres, photographed wet and dry, and logged for your sign-off.",
     code: "M³ LOGGED",
   },
   {
     step: "03",
     title: "Processing & Finish",
-    short: "Polished, honed, flamed, or leathered to spec.",
+    short: "Polished, honed, flamed, or leathered.",
     detail:
-      "Whether shipping raw rough blocks or finished slabs and cut-to-size stone, every surface finish is matched to the architectural brief.",
+      "Raw rough blocks or finished slabs and cut-to-size stone, every finish matches the exact thickness and surface brief you send.",
     code: "20 / 30 MM",
   },
   {
     step: "04",
     title: "Packing & Dispatch",
-    short: "Seaworthy fumigated lashing & container loading.",
+    short: "Weight-balanced lashing and port loading.",
     detail:
-      "We coordinate yard-to-port transport, weight-balanced lashing, and clear photographic loading documentation before the vessel sails.",
+      "We line up yard-to-port haulage, seaworthy timber packing, and full loading photos before the vessel clears port.",
     code: "FCL · LCL",
   },
 ];

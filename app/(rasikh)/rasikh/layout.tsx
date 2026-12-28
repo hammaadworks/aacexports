@@ -26,9 +26,9 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "RASIKH Global Resources — Granite Blocks, Slabs & Natural Stone Exports",
+  title: "RASIKH Global Resources | Granite Blocks, Slabs & Stone Exports",
   description:
-    "Dimensional rough granite blocks, precision-finished slabs, and natural stones sourced across South India for global architectural supply. Direct WhatsApp enquiries.",
+    "Dimensional rough granite blocks, finished slabs, and natural stones sourced across South India for global buyers. Direct WhatsApp enquiries.",
   icons: {
     icon: [
       {
@@ -38,9 +38,9 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "RASIKH Global Resources — Natural Stone & Granite Exports",
+    title: "RASIKH Global Resources | Natural Stone & Granite Exports",
     description:
-      "Jet Black, Kuppam Green, and Black Galaxy dimensional granite blocks and slabs sourced with lot-level inspection.",
+      "Jet Black, Kuppam Green, and Black Galaxy dimensional granite blocks and slabs inspected at the quarry bench.",
     images: ["/rasikh/about-yard.webp"],
     type: "website",
   },

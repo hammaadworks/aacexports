@@ -5,6 +5,7 @@ import { motion, useScroll, useSpring } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { BrandMark } from "./BrandMark";
+import { MagneticButton } from "./MotionPrimitives";
 
 interface TopNavProps {
   activeSection: string;
@@ -37,7 +38,7 @@ export function TopNav({
       {/* Thin hairline scroll progress indicator across top edge */}
       <motion.div
         style={{ scaleX: smoothProgress, transformOrigin: "0% 50%" }}
-        className="fixed top-0 left-0 right-0 z-[70] h-[2.5px] bg-gradient-to-r from-[#4C6B46] via-[#7D9674] to-[#B9914A] pointer-events-none"
+        className="fixed top-0 left-0 right-0 z-[70] h-[3px] bg-gradient-to-r from-[#4C6B46] via-[#7D9674] to-[#B9914A] pointer-events-none"
         aria-hidden="true"
       />
 
@@ -47,8 +48,8 @@ export function TopNav({
           <button
             type="button"
             onClick={() => onNavigate("hero")}
-            className={`pointer-events-auto rounded-full px-3 py-1.5 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4C6B46] ${
-              scrolled ? "rasikh-pill-surface" : "bg-white/60 backdrop-blur-sm"
+            className={`pointer-events-auto rounded-full px-3 py-1.5 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4C6B46] cursor-pointer ${
+              scrolled ? "rasikh-pill-surface" : "bg-white/65 backdrop-blur-sm"
             }`}
             aria-label={`${RASIKH_CONFIG.brandName} home`}
           >
@@ -76,7 +77,7 @@ export function TopNav({
                   {isActive && (
                     <motion.span
                       layoutId="rasikh-nav-pill"
-                      className="absolute inset-0 rounded-full bg-[#E9EFE5]"
+                      className="absolute inset-0 rounded-full bg-[#E4ECE0]"
                       transition={{
                         type: "spring",
                         stiffness: 380,
@@ -90,13 +91,9 @@ export function TopNav({
             })}
           </nav>
 
-          {/* Right solid dark forest-basalt CTA pill */}
-          <motion.button
-            type="button"
+          {/* Right magnetic forest-basalt CTA pill */}
+          <MagneticButton
             onClick={onOpenWhatsApp}
-            whileHover={{ y: -1.5, scale: 1.02 }}
-            whileTap={{ scale: 0.97 }}
-            transition={{ type: "spring", stiffness: 450, damping: 28 }}
             className="pointer-events-auto group inline-flex items-center gap-2 rounded-full bg-[#1E3021] hover:bg-[#141A16] text-[#F6F7F2] px-4 sm:px-5 h-10 sm:h-11 text-[13px] sm:text-[13.5px] font-semibold shadow-[0_10px_24px_-10px_rgba(20,26,22,0.45)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4C6B46] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F7F2] cursor-pointer"
           >
             <span>Let&apos;s Talk</span>
@@ -104,7 +101,7 @@ export function TopNav({
               className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
               strokeWidth={2.2}
             />
-          </motion.button>
+          </MagneticButton>
         </div>
       </header>
     </>

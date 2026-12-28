@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { ArrowRight, MapPin } from "lucide-react";
 import React from "react";
 import { HeroContourStrata, HeroStrataWave } from "./LayeredSvg";
+import { MagneticButton } from "./MotionPrimitives";
 
 interface HeroSectionProps {
   onExploreStones: () => void;
@@ -22,41 +23,55 @@ export function HeroSection({
       id="hero"
       className="relative min-h-[100svh] flex flex-col justify-between pt-24 sm:pt-28 lg:pt-20 overflow-hidden bg-[#F6F7F2]"
     >
-      {/* Subtle architectural quarry survey grid */}
+      {/* Layer 1: Architectural quarry survey grid */}
       <div
         className="rasikh-drafting-grid absolute inset-0 pointer-events-none"
         aria-hidden="true"
       />
 
-      {/* Warm pale sunlit glow halo behind hero monument (scroll parallax target) */}
+      {/* Layer 2: Oversized mineral background watermark gliding horizontally on scroll */}
       <div
-        className="rasikh-hero-sun pointer-events-none absolute -top-12 right-[-8%] w-[680px] h-[680px] sm:w-[820px] sm:h-[820px] rounded-full opacity-90"
+        aria-hidden="true"
+        className="rasikh-hero-watermark rasikh-watermark absolute bottom-[8%] left-[-4%] text-[#4C6B46]/[0.045]"
+      >
+        RASIKH
+      </div>
+
+      {/* Layer 3: Cinematic warm sunlit key-light beam */}
+      <div
+        className="rasikh-sunbeam rasikh-hero-beam absolute inset-0"
+        aria-hidden="true"
+      />
+
+      {/* Layer 4: Warm pale sun halo behind monument */}
+      <div
+        className="rasikh-hero-sun pointer-events-none absolute -top-12 right-[-8%] w-[680px] h-[680px] sm:w-[860px] sm:h-[860px] rounded-full opacity-95"
         style={{
           background:
-            "radial-gradient(circle at 52% 48%, rgba(235, 207, 152, 0.34) 0%, rgba(213, 226, 204, 0.24) 40%, rgba(246, 247, 242, 0) 70%)",
+            "radial-gradient(circle at 52% 48%, rgba(235, 207, 152, 0.38) 0%, rgba(213, 226, 204, 0.25) 42%, rgba(246, 247, 242, 0) 70%)",
         }}
         aria-hidden="true"
       />
 
-      {/* Self-drawing geological contour strata SVG */}
+      {/* Layer 5: Self-drawing geological contour strata SVG */}
       <HeroContourStrata className="rasikh-hero-contours absolute inset-0 w-full h-full" />
 
       {/* Main asymmetric hero grid */}
       <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 my-auto pt-4 pb-8 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
           {/* Left editorial headline column */}
-          <div className="lg:col-span-5 xl:col-span-5 flex flex-col items-start">
+          <div className="rasikh-hero-copy lg:col-span-5 flex flex-col items-start">
             <motion.h1
               initial={{ opacity: 1, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: EASE_STONE }}
-              className="rasikh-display font-extrabold text-[#141A16] text-[clamp(3.3rem,8vw,5.7rem)] leading-[0.94] tracking-[-0.035em]"
+              className="rasikh-display font-extrabold text-[#141A16] text-[clamp(3.6rem,8.8vw,6rem)] leading-[0.92] tracking-[-0.038em]"
             >
               Rasikh
               <span className="inline-block ml-2.5 align-middle">
                 <svg
-                  width="36"
-                  height="36"
+                  width="38"
+                  height="38"
                   viewBox="0 0 36 36"
                   fill="none"
                   aria-hidden="true"
@@ -73,46 +88,41 @@ export function HeroSection({
               initial={{ opacity: 1, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.04, ease: EASE_STONE }}
-              className="mt-5 text-[clamp(1.15rem,2vw,1.45rem)] leading-[1.45] font-medium text-[#2A332D] max-w-[34ch]"
+              className="mt-5 text-[clamp(1.18rem,2vw,1.48rem)] leading-[1.42] font-medium text-[#2A332D] max-w-[32ch]"
             >
               Dimensional{" "}
               <span className="text-[#4C6B46] font-semibold">
                 granite blocks
               </span>{" "}
-              &amp; precision slabs sourced from South India for global buyers.
+              and finished slabs from South India.
             </motion.p>
 
             <motion.p
               initial={{ opacity: 1, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.08, ease: EASE_STONE }}
-              className="mt-3 text-[14.5px] leading-relaxed text-[#4F5B52] max-w-[42ch]"
+              className="mt-3 text-[14.5px] leading-relaxed text-[#4F5B52] max-w-[40ch]"
             >
-              Direct quarry-lot inspection, square-dressed blocks, and seaworthy
-              export coordination — built on trust and clear documentation.
+              Checked at the quarry bench. Dressed square. Packed clean for
+              export.
             </motion.p>
 
-            {/* Primary CTA row + scroll cue */}
             <motion.div
               initial={{ opacity: 1, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.1, ease: EASE_STONE }}
               className="mt-8 flex flex-wrap items-center gap-4 sm:gap-5"
             >
-              <motion.button
-                type="button"
+              <MagneticButton
                 onClick={onExploreStones}
-                whileHover={{ y: -2, scale: 1.015 }}
-                whileTap={{ scale: 0.97 }}
-                transition={{ type: "spring", stiffness: 420, damping: 28 }}
                 className="group inline-flex items-center gap-2.5 rounded-full bg-[#1E3021] hover:bg-[#141A16] text-[#F6F7F2] h-12 sm:h-13 px-6 sm:px-7 text-[14.5px] font-semibold shadow-[0_14px_30px_-12px_rgba(20,26,22,0.45)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4C6B46] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F7F2]"
               >
-                <span>Explore Our Stones</span>
+                <span>See Granite Varieties</span>
                 <ArrowRight
                   className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
                   strokeWidth={2.2}
                 />
-              </motion.button>
+              </MagneticButton>
 
               <button
                 type="button"
@@ -130,32 +140,29 @@ export function HeroSection({
                     className="h-1.5 w-1 rounded-full bg-[#4C6B46]"
                   />
                 </span>
-                <span>Scroll Down</span>
+                <span>Scroll to Explore</span>
               </button>
             </motion.div>
 
-            {/* Quick WhatsApp text link for fast mobile buyers */}
             <motion.button
               type="button"
               onClick={onOpenWhatsApp}
-              initial={{ opacity: 0 }}
+              initial={{ opacity: 1 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.32, duration: 0.5 }}
               className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#4C6B46] hover:text-[#1E3021] underline decoration-[#4C6B46]/35 underline-offset-4 transition-colors cursor-pointer"
             >
-              Request current block availability on WhatsApp →
+              Ask for live block photos on WhatsApp →
             </motion.button>
           </div>
 
           {/* Right hero floating terraced granite monument */}
-          <div className="lg:col-span-7 xl:col-span-7 relative flex items-center justify-center lg:justify-end">
+          <div className="lg:col-span-7 relative flex items-center justify-center lg:justify-end">
             <motion.div
               initial={{ opacity: 1, scale: 0.97, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.05, ease: EASE_STONE }}
-              className="rasikh-hero-plateau relative w-full max-w-[500px] lg:max-w-[590px]"
+              className="rasikh-hero-plateau relative w-full max-w-[500px] lg:max-w-[600px]"
             >
-              {/* Soft drifting atmospheric SVG clouds behind lower ledges */}
               <svg
                 viewBox="0 0 220 60"
                 fill="none"
@@ -168,7 +175,6 @@ export function HeroSection({
                 />
               </svg>
 
-              {/* Ambient vertical float wrapper */}
               <div className="rasikh-anim-float-slow relative">
                 <img
                   src="/rasikh/hero-plateau.webp"
@@ -183,11 +189,10 @@ export function HeroSection({
                     WebkitMaskImage:
                       "radial-gradient(ellipse 54% 56% at 50% 52%, #000 68%, transparent 100%)",
                   }}
-                  className="w-full max-h-[70svh] h-auto object-contain select-none drop-shadow-[0_28px_36px_rgba(20,26,22,0.12)]"
+                  className="w-full max-h-[72svh] h-auto object-contain select-none drop-shadow-[0_32px_40px_rgba(20,26,22,0.14)]"
                 />
               </div>
 
-              {/* Glass status pill echoing the reference lower-right chip */}
               <motion.div
                 initial={{ opacity: 1, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -199,7 +204,6 @@ export function HeroSection({
                 <span>{RASIKH_CONFIG.city} · Export Sourcing</span>
               </motion.div>
 
-              {/* Subtle technical coordinate readout (real monospace use) */}
               <div className="hidden sm:flex items-center gap-2 absolute top-6 left-2 lg:left-6 text-[10.5px] rasikh-mono text-[#4F5B52]/80 tracking-wider">
                 <span className="inline-block w-4 h-px bg-[#B9914A]" />
                 <span>12.9716° N · 77.5946° E</span>
@@ -209,7 +213,6 @@ export function HeroSection({
         </div>
       </div>
 
-      {/* Layered organic strata curve leading into Stone Deck */}
       <div className="relative z-10 w-full -mt-4 pointer-events-none">
         <HeroStrataWave />
       </div>

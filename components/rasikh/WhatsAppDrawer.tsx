@@ -90,8 +90,8 @@ export function WhatsAppDrawer({
           role="dialog"
           aria-modal="true"
           aria-labelledby="rasikh-wa-title"
+          data-lenis-prevent
         >
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -101,7 +101,6 @@ export function WhatsAppDrawer({
             className="absolute inset-0 bg-[#141A16]/45 backdrop-blur-sm"
           />
 
-          {/* Sheet (mobile bottom sheet → desktop centered modal) */}
           <motion.div
             initial={{ opacity: 0, y: 40, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -109,7 +108,6 @@ export function WhatsAppDrawer({
             transition={{ type: "spring", stiffness: 360, damping: 32 }}
             className="relative z-10 w-full sm:max-w-[500px] max-h-[90svh] overflow-y-auto rounded-t-[28px] sm:rounded-[26px] bg-[#F6F7F2] shadow-[0_30px_80px_-20px_rgba(20,26,22,0.45)] p-6 sm:p-7"
           >
-            {/* Mobile drag handle indicator */}
             <div
               className="sm:hidden w-10 h-1 rounded-full bg-[#DCE2D8] mx-auto mb-4"
               aria-hidden="true"
@@ -124,22 +122,20 @@ export function WhatsAppDrawer({
                   WhatsApp Enquiry
                 </h2>
                 <p className="mt-1 text-[13.5px] text-[#4F5B52]">
-                  Build your stone brief in seconds — opens directly in WhatsApp
-                  (no server or login needed).
+                  Pick your stone and format. It opens straight in WhatsApp.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close enquiry drawer"
-                className="h-9 w-9 rounded-full bg-white text-[#4F5B52] hover:text-[#141A16] hover:bg-[#E9EFE5] inline-flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                className="h-9 w-9 rounded-full bg-white text-[#4F5B52] hover:text-[#141A16] hover:bg-[#E4ECE0] inline-flex items-center justify-center transition-colors shrink-0 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="mt-6 space-y-5">
-              {/* Stone variety selector */}
               <div>
                 <label className="block text-[12px] font-semibold uppercase tracking-[0.08em] text-[#4F5B52] mb-2">
                   Stone Variety
@@ -155,7 +151,7 @@ export function WhatsAppDrawer({
                         className={`px-3.5 py-2 rounded-full text-[13px] font-medium transition-all cursor-pointer ${
                           active
                             ? "bg-[#1E3021] text-[#F6F7F2] shadow-sm"
-                            : "bg-white text-[#2A332D] hover:bg-[#E9EFE5]"
+                            : "bg-white text-[#2A332D] hover:bg-[#E4ECE0]"
                         }`}
                       >
                         {choice}
@@ -165,7 +161,6 @@ export function WhatsAppDrawer({
                 </div>
               </div>
 
-              {/* Format selector */}
               <div>
                 <label className="block text-[12px] font-semibold uppercase tracking-[0.08em] text-[#4F5B52] mb-2">
                   Required Format
@@ -180,7 +175,7 @@ export function WhatsAppDrawer({
                         onClick={() => setFormat(fmt)}
                         className={`px-3.5 py-2.5 rounded-[12px] text-[12.5px] font-medium text-left transition-all cursor-pointer ${
                           active
-                            ? "bg-[#E9EFE5] text-[#1E3021] ring-1 ring-[#4C6B46]/50"
+                            ? "bg-[#E4ECE0] text-[#1E3021] ring-1 ring-[#4C6B46]/50"
                             : "bg-white text-[#4F5B52] hover:bg-white/80"
                         }`}
                       >
@@ -191,7 +186,6 @@ export function WhatsAppDrawer({
                 </div>
               </div>
 
-              {/* Optional quick details */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label
@@ -239,18 +233,16 @@ export function WhatsAppDrawer({
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Optional — e.g. 20mm polished slabs, 1x20ft container"
+                  placeholder="Optional. Example: 20mm polished slabs, 1x20ft container"
                   className="w-full rounded-[12px] bg-white p-3.5 text-[14px] text-[#141A16] placeholder:text-[#8E9A90] resize-none focus:outline-none focus:ring-2 focus:ring-[#4C6B46]"
                 />
               </div>
 
-              {/* Compact live summary */}
-              <div className="rounded-[12px] bg-[#E9EFE5]/80 px-3.5 py-2.5 text-[12px] text-[#2A332D] leading-relaxed">
+              <div className="rounded-[12px] bg-[#E4ECE0]/85 px-3.5 py-2.5 text-[12px] text-[#2A332D] leading-relaxed">
                 <span className="font-semibold text-[#1E3021]">Message: </span>
                 {previewText}
               </div>
 
-              {/* Action buttons */}
               <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
                 <a
                   href={waHref}
@@ -267,7 +259,7 @@ export function WhatsAppDrawer({
                 <button
                   type="button"
                   onClick={handleCopyMessage}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white hover:bg-[#E9EFE5] text-[#141A16] h-12 px-4 text-[13px] font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white hover:bg-[#E4ECE0] text-[#141A16] h-12 px-4 text-[13px] font-semibold transition-colors cursor-pointer"
                 >
                   {copied ? (
                     <>
