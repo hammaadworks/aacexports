@@ -1,0 +1,182 @@
+/* -------------------------------------------------------------------------
+   RASIKH Global Resources — Scoped Design System
+   Matches loveit persona: personas/rasikh/design-system.md
+   Completely isolated from Al Ahmad Continental (aacexports.in) styles.
+   ------------------------------------------------------------------------- */
+
+html:has(.rasikh-shell),
+body:has(.rasikh-shell) {
+  background-color: #F6F7F2 !important;
+  color: #141A16 !important;
+  overflow-x: clip;
+  scrollbar-color: #93A48B #F0F2EC;
+  scrollbar-width: thin;
+}
+
+html:has(.rasikh-shell) ::-webkit-scrollbar {
+  width: 8px;
+}
+
+html:has(.rasikh-shell) ::-webkit-scrollbar-track {
+  background: #F0F2EC;
+}
+
+html:has(.rasikh-shell) ::-webkit-scrollbar-thumb {
+  background-color: #9DB095;
+  border-radius: 9999px;
+  border: 2px solid #F0F2EC;
+}
+
+.rasikh-shell {
+  --r-canvas: #F6F7F2;
+  --r-surface: #FFFFFF;
+  --r-sage-wash: #E9EFE5;
+  --r-sage-soft: #DFE8DA;
+  --r-sage-mid: #7D9674;
+  --r-moss: #4C6B46;
+  --r-moss-deep: #1E3021;
+  --r-ink: #141A16;
+  --r-ink-muted: #4F5B52;
+  --r-brass: #B9914A;
+  --r-border: #DCE2D8;
+
+  background-color: var(--r-canvas);
+  color: var(--r-ink);
+  font-family: var(--font-rasikh-body), system-ui, -apple-system, sans-serif;
+  min-height: 100svh;
+  position: relative;
+  overflow-x: clip;
+}
+
+.rasikh-shell ::selection {
+  background-color: #4C6B46;
+  color: #F6F7F2;
+}
+
+.rasikh-display {
+  font-family: var(--font-rasikh-display), system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.rasikh-mono {
+  font-family: var(--font-rasikh-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Architectural quarry survey drafting grid — subtle paper tooth */
+.rasikh-drafting-grid {
+  background-image:
+    linear-gradient(to right, rgba(76, 107, 70, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(76, 107, 70, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 55%, transparent 100%);
+}
+
+/* Calm elevated shadow (single declared depth — no heavy border + halo) */
+.rasikh-elevated-card {
+  background: #FFFFFF;
+  box-shadow:
+    0 18px 48px -18px rgba(20, 26, 22, 0.14),
+    0 4px 14px -4px rgba(20, 26, 22, 0.06);
+}
+
+.rasikh-pill-surface {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 10px 30px -12px rgba(20, 26, 22, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Ambient gentle float — GPU transform only */
+@keyframes rasikh-float {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes rasikh-float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -13px, 0) rotate(0.7deg);
+  }
+}
+
+@keyframes rasikh-drift {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: translate3d(18px, -4px, 0);
+  }
+}
+
+@keyframes rasikh-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rasikh-orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.rasikh-anim-float {
+  animation: rasikh-float 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.rasikh-anim-float-slow {
+  animation: rasikh-float-slow 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.rasikh-anim-drift {
+  animation: rasikh-drift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.rasikh-orbit-cw {
+  animation: rasikh-orbit-cw 46s linear infinite;
+  transform-origin: center;
+}
+
+.rasikh-orbit-ccw {
+  animation: rasikh-orbit-ccw 64s linear infinite;
+  transform-origin: center;
+}
+
+/* Respect user motion preferences completely */
+@media (prefers-reduced-motion: reduce) {
+  .rasikh-anim-float,
+  .rasikh-anim-float-slow,
+  .rasikh-anim-drift,
+  .rasikh-orbit-cw,
+  .rasikh-orbit-ccw {
+    animation: none !important;
+  }
+}
+
+/* Hide scrollbars inside horizontal mobile swipe strips */
+.rasikh-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.rasikh-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

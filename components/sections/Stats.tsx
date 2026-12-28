@@ -3,7 +3,7 @@
 import React from "react";
 import { TrendingUp, Users, Award, CheckCircle } from "lucide-react";
 import { Meteors } from "@/components/ui/meteors";
-import { VerticalStats, StatItem } from "@/app/verticals/layout";
+import { VerticalStats, StatItem } from "@/app/(aac)/verticals/layout";
 
 const stats: StatItem[] = [
   { id: 1, label: "Export Expertise", description: "30+ Years", icon: TrendingUp },

@@ -8,7 +8,7 @@ import {
   VerticalPageWrapper,
   VerticalSectionHeader,
   VerticalStats,
-} from "@/app/verticals/layout";
+} from "@/app/(aac)/verticals/layout";
 import CustomContact from "@/components/CustomContact";
 import { FeatureRow } from "@/components/FeatureRow";
 import { SimpleCarousel } from "@/components/SimpleCarousel";

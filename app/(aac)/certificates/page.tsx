@@ -1,6 +1,6 @@
 "use client";
 
-import { VerticalHero, VerticalPageWrapper } from "@/app/verticals/layout";
+import { VerticalHero, VerticalPageWrapper } from "@/app/(aac)/verticals/layout";
 import { BadgeCtaBox } from "@/components/BadgeCtaBox";
 import CustomContact from "@/components/CustomContact";
 import BaseModal from "@/components/ui/base-modal";

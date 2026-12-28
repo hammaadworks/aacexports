@@ -1,21 +1,6 @@
-import { AppFooter } from "@/components/layout/AppFooter";
-import { AppHeader } from "@/components/layout/AppHeader";
-import { Navbar } from "@/components/layout/Navbar";
-import { Providers } from "@/components/providers";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import React from "react";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Al Ahmad Continental | Global Merchandise Exports",
@@ -30,40 +15,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <head>
-        <link rel="preconnect" href="https://cdn.statically.io" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://cdn.statically.io" />
-        <link
-          rel="apple-touch-icon"
-          sizes="180x180"
-          href="/brandkit/favicons/apple-touch-icon.png"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="32x32"
-          href="/brandkit/favicons/favicon-32x32.png"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="16x16"
-          href="/brandkit/favicons/favicon-16x16.png"
-        />
-        <link rel="manifest" href="/brandkit/favicons/site.webmanifest" />
-        <link rel="shortcut icon" href="/brandkit/favicons/favicon.ico" />
-          <title></title>
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground selection:bg-primary/20 selection:text-primary`}
-      >
-        <Providers>
-          <AppHeader />
-          <main className="min-h-screen lg:pt-4">{children}</main>
-          <AppFooter />
-          <Navbar />
-        </Providers>
-      </body>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }
