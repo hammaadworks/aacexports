@@ -55,12 +55,13 @@ export function ProcessOrbitSection({
             </p>
 
             <div
-              className="mt-7 flex flex-col gap-1.5"
+              className="mt-6 grid grid-cols-2 lg:flex lg:flex-col gap-2 lg:gap-1.5"
               role="tablist"
               aria-label="Export sourcing stages"
             >
               {PROCESS_STAGES.map((stage, idx) => {
                 const isActive = idx === activeIdx;
+                const shortLabel = stage.title.split(" ")[0];
                 return (
                   <button
                     key={stage.step}
@@ -68,15 +69,15 @@ export function ProcessOrbitSection({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => onChangeIdx(idx)}
-                    className={`group flex items-center justify-between gap-3 px-4 py-3 rounded-[14px] text-left transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4C6B46] ${
+                    className={`group flex items-center justify-between gap-2 lg:gap-3 px-3.5 lg:px-4 py-2.5 lg:py-3 rounded-[14px] text-left transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4C6B46] ${
                       isActive
                         ? "bg-white shadow-[0_12px_30px_-14px_rgba(20,26,22,0.2)] text-[#141A16]"
-                        : "hover:bg-[#E4ECE0]/60 text-[#4F5B52]"
+                        : "bg-white/55 lg:bg-transparent hover:bg-[#E4ECE0]/60 text-[#4F5B52]"
                     }`}
                   >
-                    <span className="flex items-center gap-3 min-w-0">
+                    <span className="flex items-center gap-2 lg:gap-3 min-w-0">
                       <span
-                        className={`rasikh-mono text-[11.5px] font-semibold px-2 py-0.5 rounded-full transition-colors ${
+                        className={`rasikh-mono text-[11px] lg:text-[11.5px] font-semibold px-2 py-0.5 rounded-full transition-colors shrink-0 ${
                           isActive
                             ? "bg-[#1E3021] text-[#F6F7F2]"
                             : "bg-[#E4ECE0] text-[#4C6B46]"
@@ -84,12 +85,15 @@ export function ProcessOrbitSection({
                       >
                         {stage.step}
                       </span>
-                      <span className="text-[14px] font-semibold truncate">
+                      <span className="lg:hidden text-[13px] font-semibold leading-snug">
+                        {shortLabel}
+                      </span>
+                      <span className="hidden lg:inline text-[14px] font-semibold truncate">
                         {stage.title}
                       </span>
                     </span>
                     <ArrowRight
-                      className={`w-3.5 h-3.5 shrink-0 transition-all duration-200 ${
+                      className={`hidden lg:block w-3.5 h-3.5 shrink-0 transition-all duration-200 ${
                         isActive
                           ? "text-[#4C6B46] translate-x-0"
                           : "opacity-0 -translate-x-1 group-hover:opacity-60 group-hover:translate-x-0"
@@ -102,8 +106,8 @@ export function ProcessOrbitSection({
           </div>
 
           {/* Center floating split granite cube with scroll-scrubbed rotation & orbital rings */}
-          <div className="lg:col-span-4 relative flex items-center justify-center py-6 sm:py-10">
-            <div className="relative w-[300px] h-[300px] sm:w-[370px] sm:h-[370px] flex items-center justify-center">
+          <div className="lg:col-span-4 relative flex items-center justify-center py-2 sm:py-8">
+            <div className="relative w-[250px] h-[250px] sm:w-[330px] sm:h-[330px] lg:w-[370px] lg:h-[370px] flex items-center justify-center">
               <svg
                 viewBox="0 0 380 380"
                 fill="none"
@@ -175,7 +179,7 @@ export function ProcessOrbitSection({
               })}
 
               {/* Scroll-scrubbed split raw/polished granite cube */}
-              <div className="rasikh-process-cube relative z-10 w-[220px] sm:w-[260px] will-change-transform">
+              <div className="rasikh-process-cube relative z-10 w-[180px] sm:w-[235px] lg:w-[260px] will-change-transform">
                 <img
                   src="/rasikh/process-block.webp"
                   alt="Floating isometric granite block diagonally split between raw quarry cleft and mirror-polished Jet Black"

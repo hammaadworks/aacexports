@@ -141,12 +141,12 @@ html:has(.rasikh-shell) ::-webkit-scrollbar-thumb {
 }
 
 .rasikh-pill-surface {
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   box-shadow:
-    0 12px 32px -12px rgba(20, 26, 22, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+    0 12px 32px -12px rgba(20, 26, 22, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 /* Ambient gentle float — GPU transform only */

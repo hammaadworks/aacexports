@@ -339,6 +339,41 @@ export function RasikhShowcase() {
         );
       });
 
+      // Mobile scroll energy (no pin traps on touch screens, buttery scrubbed motion!)
+      mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          ".rasikh-process-cube",
+          { rotate: -10, scale: 0.92, y: 12 },
+          {
+            rotate: 12,
+            scale: 1.06,
+            y: -10,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#process",
+              start: "top 85%",
+              end: "bottom 20%",
+              scrub: 1,
+            },
+          }
+        );
+
+        gsap.fromTo(
+          ".rasikh-process-orbit-svg",
+          { rotate: -18 },
+          {
+            rotate: 36,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#process",
+              start: "top 85%",
+              end: "bottom 20%",
+              scrub: 1,
+            },
+          }
+        );
+      });
+
       // Desktop-only PINNED HYPER-SCROLL CHAPTERS (keeps touch scrolling free on mobile!)
       mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
         // Pinned Chapter 1: Stone Deck auto-flips Jet Black -> Kuppam Green -> Black Galaxy

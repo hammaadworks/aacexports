@@ -65,7 +65,7 @@ export function StoneDeckSection({
   return (
     <section
       id="stones"
-      className="relative z-20 -mt-6 rounded-t-[36px] sm:rounded-t-[52px] py-20 sm:py-24 lg:py-0 lg:min-h-[100svh] flex items-center overflow-hidden bg-[#EFF2EA] shadow-[0_-24px_60px_-24px_rgba(20,26,22,0.12)]"
+      className="relative z-20 -mt-6 rounded-t-[36px] sm:rounded-t-[52px] pt-14 pb-16 sm:py-24 lg:py-0 lg:min-h-[100svh] flex items-center overflow-hidden bg-[#EFF2EA] shadow-[0_-24px_60px_-24px_rgba(20,26,22,0.12)]"
     >
       {/* Oversized mineral background typography sliding horizontally on scroll */}
       <div
@@ -327,6 +327,9 @@ export function StoneDeckSection({
               </button>
             </div>
 
+            <p className="lg:hidden mt-3 rasikh-mono text-[10.5px] tracking-[0.12em] uppercase text-[#4F5B52]/80">
+              Swipe cards to compare · {activeIndex + 1} / {count}
+            </p>
             <p className="hidden lg:block mt-3 rasikh-mono text-[10.5px] tracking-[0.14em] uppercase text-[#4F5B52]/70">
               Scroll to flip specimens · {activeIndex + 1} / {count}
             </p>

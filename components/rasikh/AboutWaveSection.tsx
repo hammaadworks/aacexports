@@ -113,10 +113,10 @@ export function AboutWaveSection({ onJumpProcess }: AboutWaveSectionProps) {
                     <CapabilityIcon icon={cap.icon} />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[13px] font-semibold text-[#141A16] leading-tight truncate">
+                    <p className="text-[12.5px] sm:text-[13px] font-semibold text-[#141A16] leading-snug">
                       {cap.label}
                     </p>
-                    <p className="text-[11px] text-[#4F5B52] leading-tight truncate mt-0.5">
+                    <p className="text-[11px] text-[#4F5B52] leading-snug mt-0.5">
                       {cap.detail}
                     </p>
                   </div>
