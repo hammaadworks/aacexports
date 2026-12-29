@@ -61,7 +61,7 @@ const jsonLd = {
             ? `${stone.name} (${stone.altName})`
             : stone.name,
           description: `${stone.tagline} Origin: ${stone.origin}. Formats: ${stone.formats.join(", ")}. Finishes: ${stone.finishes.join(", ")}.`,
-          image: `https://aacexports.in${stone.image}`,
+          image: `https://aacexports.in${stone.image.replace(/^\/aacexports/, "")}`,
           category: "Natural Granite",
           material: "Granite",
           countryOfOrigin: { "@type": "Country", name: "India" },

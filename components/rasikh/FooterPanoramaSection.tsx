@@ -1,6 +1,6 @@
 "use client";
 
-import { RASIKH_CONFIG } from "@/lib/rasikh/data";
+import { RASIKH_CONFIG, withBasePath } from "@/lib/rasikh/data";
 import { motion } from "motion/react";
 import {
   ArrowRight,
@@ -47,7 +47,7 @@ export function FooterPanoramaSection({
           aria-hidden="true"
         >
           <img
-            src="/rasikh/footer-panorama.webp"
+            src={withBasePath("/rasikh/footer-panorama.webp")}
             alt=""
             width={1800}
             height={1013}

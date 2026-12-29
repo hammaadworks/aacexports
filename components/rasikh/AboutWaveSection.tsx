@@ -5,6 +5,7 @@ import {
   CapabilityBadge,
   MADANAPALLI_SPOTLIGHT,
   MONOLITH_COMMITMENTS,
+  withBasePath,
 } from "@/lib/rasikh/data";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -74,7 +75,7 @@ export function AboutWaveSection({
             <div className="lg:col-span-9 relative">
               <div className="rasikh-slab-wipe relative rounded-[28px] overflow-hidden aspect-[16/10] sm:aspect-[16/9] shadow-[0_32px_70px_-24px_rgba(20,26,22,0.3)] will-change-transform">
                 <img
-                  src="/rasikh/about-yard.webp"
+                  src={withBasePath("/rasikh/about-yard.webp")}
                   alt="Sunlit South Indian granite quarry yard with stacked dimensional blocks and misty hills"
                   width={1600}
                   height={900}
@@ -143,7 +144,7 @@ export function AboutWaveSection({
             {/* Live scrolling stone photograph — zero flat box! */}
             <div className="relative lg:col-span-5 aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[380px] overflow-hidden bg-[#141A16]">
               <img
-                src="/rasikh/stone-madanapalli-white.webp"
+                src={withBasePath("/rasikh/stone-madanapalli-white.webp")}
                 alt="Madanapalli White (Viscont White) granite slab and raw quarry cleft finish"
                 width={900}
                 height={1200}

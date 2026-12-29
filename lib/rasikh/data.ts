@@ -28,6 +28,12 @@ export interface ProcessStage {
   code: string;
 }
 
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+export function withBasePath(path: string): string {
+  return `${BASE_PATH}${path}`;
+}
+
 export const RASIKH_CONFIG = {
   brandName: "RASIKH",
   legalName: "RASIKH Global Resources LLP",
@@ -58,7 +64,7 @@ export const STONE_SPECIMENS: StoneSpecimen[] = [
     tagline: "Ivory base with sweeping charcoal and grey waves for slabs and countertops.",
     finishes: ["Polished", "Honed", "Leathered"],
     formats: ["Rough Blocks", "Gangsaw Slabs", "Cut-to-Size"],
-    image: "/rasikh/stone-madanapalli-white.webp",
+    image: withBasePath("/rasikh/stone-madanapalli-white.webp"),
     accentHex: "#B9914A",
     chipBg: "#F3EFE5",
     chipInk: "#1E3021",
@@ -71,7 +77,7 @@ export const STONE_SPECIMENS: StoneSpecimen[] = [
     tagline: "Tight black grain built for clean slabs and dressed export blocks.",
     finishes: ["Mirror Polished", "Honed", "Flamed"],
     formats: ["Rough Blocks", "20mm / 30mm Slabs", "Cut-to-Size"],
-    image: "/rasikh/stone-jet-black.webp",
+    image: withBasePath("/rasikh/stone-jet-black.webp"),
     accentHex: "#B9914A",
     chipBg: "#F3EFE5",
     chipInk: "#141A16",
@@ -84,7 +90,7 @@ export const STONE_SPECIMENS: StoneSpecimen[] = [
     tagline: "Soft sage and green veining with dense, dependable cutting yield.",
     finishes: ["Polished", "Leathered", "Bush Hammered"],
     formats: ["Rough Blocks", "Gangsaw Slabs", "Monuments"],
-    image: "/rasikh/stone-kuppam-green.webp",
+    image: withBasePath("/rasikh/stone-kuppam-green.webp"),
     accentHex: "#4C6B46",
     chipBg: "#E4ECE0",
     chipInk: "#1E3021",
@@ -97,7 +103,7 @@ export const STONE_SPECIMENS: StoneSpecimen[] = [
     tagline: "Deep black base dotted with fine bronze flecks that catch daylight.",
     finishes: ["High Gloss", "Honed", "Brushed"],
     formats: ["Rough Blocks", "Random Slabs", "Project Tiles"],
-    image: "/rasikh/stone-black-galaxy.webp",
+    image: withBasePath("/rasikh/stone-black-galaxy.webp"),
     accentHex: "#C59A57",
     chipBg: "#EFEAE0",
     chipInk: "#1A1713",

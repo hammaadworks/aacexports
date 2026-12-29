@@ -1,6 +1,6 @@
 "use client";
 
-import { RASIKH_CONFIG } from "@/lib/rasikh/data";
+import { RASIKH_CONFIG, withBasePath } from "@/lib/rasikh/data";
 import { motion } from "motion/react";
 import { ArrowRight, MapPin } from "lucide-react";
 import React from "react";
@@ -151,7 +151,7 @@ export function HeroSection({
 
               <div className="rasikh-anim-float-slow relative">
                 <img
-                  src="/rasikh/hero-plateau.webp"
+                  src={withBasePath("/rasikh/hero-plateau.webp")}
                   alt="Terraced dimensional South Indian granite block plateau in daylight"
                   width={1200}
                   height={1100}

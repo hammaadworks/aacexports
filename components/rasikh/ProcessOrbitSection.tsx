@@ -1,6 +1,6 @@
 "use client";
 
-import { PROCESS_STAGES } from "@/lib/rasikh/data";
+import { PROCESS_STAGES, withBasePath } from "@/lib/rasikh/data";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Compass, Layers, ShieldCheck, Ship } from "lucide-react";
 import React from "react";
@@ -246,7 +246,7 @@ export function ProcessOrbitSection({
 
                 <div className="rasikh-process-cube relative z-10 w-[124px] sm:w-[195px] lg:w-[260px] will-change-transform">
                   <img
-                    src="/rasikh/process-block.webp"
+                    src={withBasePath("/rasikh/process-block.webp")}
                     alt="Isometric granite block split between raw quarry cleft and mirror-polished Jet Black"
                     width={900}
                     height={900}
