@@ -25,8 +25,8 @@ export function ProcessOrbitSection({
       id="process"
       className="relative h-[240svh] lg:h-auto lg:min-h-[100svh] overflow-x-clip bg-[#F6F7F2]"
     >
-      {/* Sticky viewport on mobile gives smooth native continuous hyper-scroll across all 4 checkpoints! */}
-      <div className="rasikh-process-stage sticky top-0 min-h-[100svh] flex items-center overflow-hidden pt-20 pb-24 sm:py-16 lg:py-0 will-change-transform">
+      {/* Pure untransformed sticky viewport on mobile (zero WebKit jitter!) */}
+      <div className="rasikh-process-stage sticky top-0 h-[100svh] lg:h-auto lg:min-h-[100svh] flex items-center overflow-hidden pt-16 pb-20 sm:py-16 lg:py-0">
         {/* Oversized mineral watermark gliding behind process stage */}
         <div
           aria-hidden="true"
@@ -113,10 +113,10 @@ export function ProcessOrbitSection({
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={current.step}
-                    initial={{ opacity: 0, y: 12, filter: "blur(3px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, y: -10, filter: "blur(3px)" }}
-                    transition={{ duration: 0.28, ease: EASE_STONE }}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.22, ease: EASE_STONE }}
                     className="relative z-10"
                   >
                     <div className="flex items-center justify-between gap-3">

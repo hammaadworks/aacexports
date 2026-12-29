@@ -22,6 +22,7 @@ body:has(.rasikh-shell) {
   background-color: #F6F7F2 !important;
   color: #141A16 !important;
   overflow-x: clip;
+  scroll-behavior: auto !important;
   scrollbar-color: #8BA082 #ECEFE7;
   scrollbar-width: thin;
 }

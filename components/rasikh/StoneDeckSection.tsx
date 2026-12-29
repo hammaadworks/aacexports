@@ -67,8 +67,8 @@ export function StoneDeckSection({
       id="stones"
       className="relative z-20 -mt-6 lg:min-h-[100svh] h-[230svh] lg:h-auto overflow-x-clip bg-[#EFF2EA] rounded-t-[36px] sm:rounded-t-[52px] shadow-[0_-24px_60px_-24px_rgba(20,26,22,0.12)]"
     >
-      {/* Sticky viewport on mobile gives native, jitter-free continuous hyper-scroll across all 4 stones! */}
-      <div className="rasikh-stones-stage sticky top-0 min-h-[100svh] flex items-center overflow-hidden pt-20 pb-24 sm:py-16 lg:py-0 will-change-transform">
+      {/* Pure untransformed sticky viewport on mobile (zero WebKit jitter!) + fits arrows cleanly above MobileActionBar */}
+      <div className="rasikh-stones-stage sticky top-0 h-[100svh] lg:h-auto lg:min-h-[100svh] flex items-center overflow-hidden pt-16 pb-20 sm:py-16 lg:py-0">
         {/* Oversized mineral background typography sliding horizontally on scroll */}
         <div
           aria-hidden="true"
@@ -173,7 +173,7 @@ export function StoneDeckSection({
               onTouchEnd={handleTouchEnd}
               aria-label="Featured granite varieties carousel"
             >
-              <div className="relative w-full max-w-[780px] h-[320px] sm:h-[420px] lg:h-[485px] flex items-center justify-center">
+              <div className="relative w-full max-w-[780px] h-[278px] sm:h-[420px] lg:h-[485px] flex items-center justify-center">
                 {STONE_SPECIMENS.map((stone, idx) => {
                   const offset = getOffset(idx);
                   const isCenter = offset === 0;
@@ -186,7 +186,9 @@ export function StoneDeckSection({
                       ? "-64%"
                       : offset === 1
                         ? "64%"
-                        : "0%";
+                        : offset < 0
+                          ? "-120%"
+                          : "120%";
                   const targetRotate = isCenter
                     ? 0
                     : offset === -1
@@ -198,13 +200,13 @@ export function StoneDeckSection({
                     ? 1
                     : isVisibleSide
                       ? 0.83
-                      : 0.72;
+                      : 0.78;
                   const targetOpacity = isCenter
                     ? 1
                     : isVisibleSide
-                      ? 0.9
+                      ? 0.92
                       : 0;
-                  const targetY = isCenter ? 0 : isVisibleSide ? 18 : 30;
+                  const targetY = isCenter ? 0 : isVisibleSide ? 16 : 24;
 
                   return (
                     <motion.article
@@ -256,7 +258,7 @@ export function StoneDeckSection({
                         zIndex: isCenter ? 20 : isVisibleSide ? 10 : 1,
                         pointerEvents: isHiddenBack ? "none" : "auto",
                       }}
-                      className="group absolute w-[220px] sm:w-[290px] lg:w-[335px] aspect-[3/4] rounded-[24px] overflow-hidden cursor-pointer select-none shadow-[0_30px_60px_-22px_rgba(20,26,22,0.34)] bg-[#141A16] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4C6B46] focus-visible:ring-offset-4 focus-visible:ring-offset-[#EFF2EA]"
+                      className="group absolute w-[198px] sm:w-[290px] lg:w-[335px] aspect-[3/4] rounded-[24px] overflow-hidden cursor-pointer select-none shadow-[0_28px_54px_-22px_rgba(20,26,22,0.34)] bg-[#141A16] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4C6B46] focus-visible:ring-offset-4 focus-visible:ring-offset-[#EFF2EA]"
                     >
                       <img
                         src={stone.image}

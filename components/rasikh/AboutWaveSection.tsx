@@ -209,7 +209,7 @@ export function AboutWaveSection({
 
           {/* BEAT 3: Interactive Hyper-Scroll Forest-Basalt Commitment Stage (01 -> 02 -> 03) */}
           <div className="rasikh-commitments-track relative h-[180svh] md:h-auto">
-            <div className="rasikh-monolith sticky top-[24svh] md:static rounded-[28px] bg-[#1E3021] text-[#F6F7F2] px-6 sm:px-10 py-8 sm:py-11 shadow-[0_32px_68px_-24px_rgba(20,26,22,0.48)] overflow-hidden will-change-transform">
+            <div className="rasikh-monolith sticky top-[24svh] md:static rounded-[28px] bg-[#1E3021] text-[#F6F7F2] px-6 sm:px-10 py-8 sm:py-11 shadow-[0_32px_68px_-24px_rgba(20,26,22,0.48)] overflow-hidden">
               {/* Warm brass radial drift light */}
               <div
                 aria-hidden="true"
@@ -260,10 +260,10 @@ export function AboutWaveSection({
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={activeCommitment.code}
-                      initial={{ opacity: 0, y: 16, filter: "blur(3px)" }}
-                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                      exit={{ opacity: 0, y: -14, filter: "blur(3px)" }}
-                      transition={{ duration: 0.28, ease: EASE_STONE }}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.22, ease: EASE_STONE }}
                     >
                       <span className="rasikh-mono text-[12px] font-semibold text-[#D6B472] tracking-[0.14em]">
                         {activeCommitment.code}

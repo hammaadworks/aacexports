@@ -23,6 +23,7 @@ import { TopNav } from "./TopNav";
 import { WhatsAppDrawer } from "./WhatsAppDrawer";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const SECTION_IDS = ["hero", "stones", "about", "process", "contact"] as const;
 
@@ -37,12 +38,15 @@ export function RasikhShowcase() {
   const [presetStone, setPresetStone] = useState("");
   const [presetNotes, setPresetNotes] = useState("");
 
-  // Smooth wheel inertia on desktop; keep native touch momentum untouched on mobile
+  // Smooth wheel inertia on non-touch desktop only; touch devices stay 100% native
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReduced) return;
+    const isTouchDevice = window.matchMedia(
+      "(hover: none) and (pointer: coarse)"
+    ).matches;
+    if (prefersReduced || isTouchDevice) return;
 
     const lenis = new Lenis({
       lerp: 0.085,
@@ -185,51 +189,19 @@ export function RasikhShowcase() {
           },
         });
 
-        // 3. Smooth animated sheet transitions (lift + subtle scale instead of heavy color stripes)
-        gsap.fromTo(
-          ".rasikh-stones-stage",
-          { y: 44, scale: 0.965 },
-          {
-            y: 0,
-            scale: 1,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: "#stones",
-              start: "top bottom",
-              end: "top 18%",
-              scrub: 0.8,
-            },
-          }
-        );
-
-        gsap.fromTo(
-          ".rasikh-process-stage",
-          { y: 44, scale: 0.965 },
-          {
-            y: 0,
-            scale: 1,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: "#process",
-              start: "top bottom",
-              end: "top 18%",
-              scrub: 0.8,
-            },
-          }
-        );
-
+        // 3. Smooth entrance motion on NON-sticky inner elements only (never transform position: sticky!)
         gsap.fromTo(
           ".rasikh-contact-stage",
-          { y: 42, scale: 0.975 },
+          { y: 36, opacity: 0.7 },
           {
             y: 0,
-            scale: 1,
+            opacity: 1,
             ease: "power2.out",
             scrollTrigger: {
               trigger: "#contact",
               start: "top bottom",
-              end: "top 35%",
-              scrub: 0.9,
+              end: "top 40%",
+              scrub: 0.6,
             },
           }
         );
@@ -371,21 +343,7 @@ export function RasikhShowcase() {
         );
 
         // Beat 3: Forest-basalt monolith scrubbed brass rail + radial drift + active step 01 -> 02 -> 03
-        gsap.fromTo(
-          ".rasikh-monolith",
-          { y: 40, scale: 0.95 },
-          {
-            y: 0,
-            scale: 1,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: ".rasikh-commitments-track",
-              start: "top 92%",
-              end: "top 48%",
-              scrub: 0.85,
-            },
-          }
-        );
+        // NOTE: Never apply GSAP transform directly to .rasikh-monolith (position: sticky on mobile)!
         gsap.fromTo(
           ".rasikh-monolith-glow",
           { xPercent: -35, yPercent: 15 },
@@ -397,7 +355,7 @@ export function RasikhShowcase() {
               trigger: ".rasikh-commitments-track",
               start: "top bottom",
               end: "bottom top",
-              scrub: 1,
+              scrub: true,
             },
           }
         );
@@ -411,7 +369,7 @@ export function RasikhShowcase() {
               trigger: ".rasikh-commitments-track",
               start: "top 70%",
               end: "bottom 35%",
-              scrub: 0.5,
+              scrub: true,
               onUpdate: (self) => {
                 const nextIdx = Math.min(
                   MONOLITH_COMMITMENTS.length - 1,
@@ -522,6 +480,22 @@ export function RasikhShowcase() {
 
       // DESKTOP pinned hyper-scroll chapters
       mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          ".rasikh-monolith",
+          { y: 36, scale: 0.96 },
+          {
+            y: 0,
+            scale: 1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: ".rasikh-commitments-track",
+              start: "top 92%",
+              end: "top 48%",
+              scrub: 0.85,
+            },
+          }
+        );
+
         ScrollTrigger.create({
           trigger: "#stones",
           start: "top top",
