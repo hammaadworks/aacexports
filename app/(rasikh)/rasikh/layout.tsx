@@ -26,9 +26,37 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "RASIKH Global Resources | Granite Blocks, Slabs & Stone Exports",
+  title: "RASIKH Global Resources | Madanapalli White & Granite Exports",
   description:
-    "Dimensional rough granite blocks, finished slabs, and natural stones sourced across South India for global buyers. Direct WhatsApp enquiries.",
+    "Square blocks. Zero guesswork. Madanapalli White (Viscont White), Jet Black, Kuppam Green, and Black Galaxy granite blocks and slabs from South India.",
+  keywords: [
+    "Madanapalli White granite",
+    "Madanapalle White granite",
+    "Viscont White granite exporter",
+    "Silver Cloud granite India",
+    "Jet Black granite blocks",
+    "Kuppam Green granite slabs",
+    "Black Galaxy granite Andhra Pradesh",
+    "South India granite exporter",
+    "HS 2516.11 granite blocks",
+    "RASIKH Global Resources",
+    "Bengaluru granite exports",
+  ],
+  category: "Natural Stone & Granite Exports",
+  alternates: {
+    canonical: "/rasikh",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   icons: {
     icon: [
       {
@@ -38,11 +66,28 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "RASIKH Global Resources | Natural Stone & Granite Exports",
+    title: "RASIKH Global Resources | Madanapalli White & Granite Exports",
     description:
-      "Jet Black, Kuppam Green, and Black Galaxy dimensional granite blocks and slabs inspected at the quarry bench.",
-    images: ["/rasikh/about-yard.webp"],
+      "Square blocks. Zero guesswork. Madanapalli White, Jet Black, Kuppam Green, and Black Galaxy granite blocks and slabs inspected wet and dry.",
+    url: "/rasikh",
+    siteName: "RASIKH Global Resources",
+    locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/rasikh/about-yard.webp",
+        width: 1600,
+        height: 900,
+        alt: "South Indian granite quarry yard with stacked dimensional blocks",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "RASIKH Global Resources | Granite Blocks & Slabs",
+    description:
+      "Square blocks. Zero guesswork. South Indian granite blocks and slabs with wet & dry lot proof.",
+    images: ["/rasikh/about-yard.webp"],
   },
 };
 

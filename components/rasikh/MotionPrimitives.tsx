@@ -23,7 +23,7 @@ export function PageCurtain() {
       setVisible(false);
       return;
     }
-    const timer = window.setTimeout(() => setVisible(false), 680);
+    const timer = window.setTimeout(() => setVisible(false), 520);
     return () => window.clearTimeout(timer);
   }, []);
 

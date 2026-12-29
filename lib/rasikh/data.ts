@@ -1,12 +1,12 @@
 export interface StoneSpecimen {
   id: string;
   name: string;
+  altName?: string;
   category: string;
   origin: string;
   tagline: string;
   finishes: string[];
   formats: string[];
-  density: string;
   image: string;
   accentHex: string;
   chipBg: string;
@@ -50,14 +50,27 @@ export const NAV_ITEMS = [
 
 export const STONE_SPECIMENS: StoneSpecimen[] = [
   {
+    id: "madanapalli-white",
+    name: "Madanapalli White",
+    altName: "Viscont White · Silver Cloud",
+    category: "High Demand",
+    origin: "Andhra Pradesh, India",
+    tagline: "Ivory base with sweeping charcoal and grey waves for slabs and countertops.",
+    finishes: ["Polished", "Honed", "Leathered"],
+    formats: ["Rough Blocks", "Gangsaw Slabs", "Cut-to-Size"],
+    image: "/rasikh/stone-madanapalli-white.webp",
+    accentHex: "#B9914A",
+    chipBg: "#F3EFE5",
+    chipInk: "#1E3021",
+  },
+  {
     id: "jet-black",
     name: "Jet Black Granite",
     category: "Rough Block · Slab",
     origin: "Karnataka, India",
     tagline: "Tight black grain built for clean slabs and dressed export blocks.",
     finishes: ["Mirror Polished", "Honed", "Flamed"],
-    formats: ["Dimensional Blocks", "20mm / 30mm Slabs", "Cut-to-Size"],
-    density: "2.95 g/cm³",
+    formats: ["Rough Blocks", "20mm / 30mm Slabs", "Cut-to-Size"],
     image: "/rasikh/stone-jet-black.webp",
     accentHex: "#B9914A",
     chipBg: "#F3EFE5",
@@ -70,8 +83,7 @@ export const STONE_SPECIMENS: StoneSpecimen[] = [
     origin: "South India",
     tagline: "Soft sage and green veining with dense, dependable cutting yield.",
     finishes: ["Polished", "Leathered", "Bush Hammered"],
-    formats: ["Dimensional Blocks", "Gangsaw Slabs", "Monuments"],
-    density: "2.72 g/cm³",
+    formats: ["Rough Blocks", "Gangsaw Slabs", "Monuments"],
     image: "/rasikh/stone-kuppam-green.webp",
     accentHex: "#4C6B46",
     chipBg: "#E4ECE0",
@@ -85,7 +97,6 @@ export const STONE_SPECIMENS: StoneSpecimen[] = [
     tagline: "Deep black base dotted with fine bronze flecks that catch daylight.",
     finishes: ["High Gloss", "Honed", "Brushed"],
     formats: ["Rough Blocks", "Random Slabs", "Project Tiles"],
-    density: "3.02 g/cm³",
     image: "/rasikh/stone-black-galaxy.webp",
     accentHex: "#C59A57",
     chipBg: "#EFEAE0",
@@ -101,93 +112,75 @@ export const ENQUIRY_FORMATS = [
 ] as const;
 
 export const CAPABILITY_BADGES: CapabilityBadge[] = [
-  {
-    id: "blocks",
-    label: "Rough Blocks",
-    detail: "Quarry blocks",
-    icon: "cubes",
-  },
-  {
-    id: "slabs",
-    label: "Granite Slabs",
-    detail: "Gangsaw & cutter",
-    icon: "layers",
-  },
-  {
-    id: "sourcing",
-    label: "Direct Source",
-    detail: "South India",
-    icon: "compass",
-  },
-  {
-    id: "grading",
-    label: "Block Grading",
-    detail: "Pre-dispatch",
-    icon: "shield",
-  },
-  {
-    id: "custom",
-    label: "Cut-to-Size",
-    detail: "Built to spec",
-    icon: "ruler",
-  },
-  {
-    id: "export",
-    label: "Global Export",
-    detail: "Port ready",
-    icon: "ship",
-  },
+  { id: "blocks", label: "Rough Blocks", detail: "Quarry dressed", icon: "cubes" },
+  { id: "slabs", label: "Granite Slabs", detail: "20 / 30 mm", icon: "layers" },
+  { id: "sourcing", label: "Direct Source", detail: "South India", icon: "compass" },
+  { id: "grading", label: "Lot Proof", detail: "Wet & dry", icon: "shield" },
+  { id: "custom", label: "Cut-to-Size", detail: "Built to spec", icon: "ruler" },
+  { id: "export", label: "Export Ready", detail: "FCL & LCL", icon: "ship" },
 ];
 
 export const MONOLITH_COMMITMENTS = [
   {
     code: "01",
     title: "Wet & dry lot proof",
-    body: "High-res face photos and real block dimensions sent before you confirm.",
+    body: "Wet photos sell blocks. Dry photos keep buyers. We send both with dimensions before you confirm.",
   },
   {
     code: "02",
     title: "Square-dressed yield",
-    body: "Blocks trimmed clean at the quarry bench for honest cubic-metre recovery.",
+    body: "Blocks trimmed clean at the bench for honest cubic-metre recovery on your gangsaw.",
   },
   {
     code: "03",
-    title: "Clear export handling",
-    body: "Fumigated lashing, container load photos, and direct port coordination.",
+    title: "Container load photos",
+    body: "Fumigated lashing and full load proof sent before the vessel clears port.",
   },
 ] as const;
+
+export const MADANAPALLI_SPOTLIGHT = {
+  name: "Madanapalli White",
+  tradeNames: "Viscont White · Silver Cloud",
+  origin: "Madanapalle Belt, Andhra Pradesh",
+  headline: "Our highest-demand white granite.",
+  body: "Chosen by slab yards and fabricators for bright ivory tone, crisp flowing movement, and consistent polish across large runs. Available in rough blocks, gangsaw slabs, and cut-to-size orders.",
+  applications: [
+    "Kitchen Countertops",
+    "Flooring & Lobbies",
+    "Exterior Cladding",
+    "Stairs & Monuments",
+  ],
+  whatsappPreset: "Madanapalli White",
+  whatsappNotes: "Requesting current Madanapalli White (Viscont White) block/slab availability and wet/dry photos.",
+} as const;
 
 export const PROCESS_STAGES: ProcessStage[] = [
   {
     step: "01",
     title: "Quarry Selection",
-    short: "Lot checks across South Indian granite belts.",
-    detail:
-      "We check vein flow, hairline cracks, and colour match at the bench before setting a single block aside for your order.",
+    short: "Vein, crack, and colour checks at the bench.",
+    detail: "We inspect each block face in person before reserving a single lot for your order.",
     code: "HS 2516.11",
   },
   {
     step: "02",
     title: "Dressing & Grading",
     short: "Square faces ready for clean gangsaw cuts.",
-    detail:
-      "Rough blocks are dressed straight, measured in cubic metres, photographed wet and dry, and logged for your sign-off.",
+    detail: "Blocks are trimmed straight, measured in m³, and photographed wet and dry for sign-off.",
     code: "M³ LOGGED",
   },
   {
     step: "03",
     title: "Processing & Finish",
     short: "Polished, honed, flamed, or leathered.",
-    detail:
-      "Raw rough blocks or finished slabs and cut-to-size stone, every finish matches the exact thickness and surface brief you send.",
+    detail: "Rough blocks, finished slabs, or cut-to-size — cut strictly to the thickness and finish you specify.",
     code: "20 / 30 MM",
   },
   {
     step: "04",
     title: "Packing & Dispatch",
-    short: "Weight-balanced lashing and port loading.",
-    detail:
-      "We line up yard-to-port haulage, seaworthy timber packing, and full loading photos before the vessel clears port.",
+    short: "Balanced lashing and port loading proof.",
+    detail: "Seaworthy timber packing, yard-to-port haulage, and full container load photos before departure.",
     code: "FCL · LCL",
   },
 ];
@@ -220,6 +213,5 @@ export function buildWhatsAppUrl(params: {
   if (params.port?.trim()) lines.push(`Destination Port / City: ${params.port.trim()}`);
   if (params.notes?.trim()) lines.push(`Requirement Notes: ${params.notes.trim()}`);
 
-  const message = lines.join("\n");
-  return `https://wa.me/${RASIKH_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${RASIKH_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
 }

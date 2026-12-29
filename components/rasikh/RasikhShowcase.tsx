@@ -1,6 +1,11 @@
 "use client";
 
-import { PROCESS_STAGES, STONE_SPECIMENS } from "@/lib/rasikh/data";
+import {
+  MADANAPALLI_SPOTLIGHT,
+  MONOLITH_COMMITMENTS,
+  PROCESS_STAGES,
+  STONE_SPECIMENS,
+} from "@/lib/rasikh/data";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -25,13 +30,14 @@ export function RasikhShowcase() {
   const containerRef = useRef<HTMLDivElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
   const [activeSection, setActiveSection] = useState<string>("hero");
-  const [activeStoneIdx, setActiveStoneIdx] = useState<number>(1);
+  const [activeStoneIdx, setActiveStoneIdx] = useState<number>(0);
+  const [activeCommitmentIdx, setActiveCommitmentIdx] = useState<number>(0);
   const [activeProcessIdx, setActiveProcessIdx] = useState<number>(0);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [presetStone, setPresetStone] = useState("");
   const [presetNotes, setPresetNotes] = useState("");
 
-  // Sync Lenis smooth inertia wheel scrolling with GSAP ScrollTrigger
+  // Smooth wheel inertia on desktop; keep native touch momentum untouched on mobile
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -45,12 +51,9 @@ export function RasikhShowcase() {
       wheelMultiplier: 0.95,
     });
     lenisRef.current = lenis;
-
     lenis.on("scroll", ScrollTrigger.update);
 
-    const onTick = (time: number) => {
-      lenis.raf(time * 1000);
-    };
+    const onTick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
 
@@ -65,7 +68,7 @@ export function RasikhShowcase() {
     const el = document.getElementById(id);
     if (!el) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(el, { duration: 1.05 });
+      lenisRef.current.scrollTo(el, { duration: 1.0 });
     } else {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -88,9 +91,7 @@ export function RasikhShowcase() {
       const obs = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setActiveSection(id);
-            }
+            if (entry.isIntersecting) setActiveSection(id);
           });
         },
         { rootMargin: "-35% 0px -45% 0px", threshold: 0.01 }
@@ -102,16 +103,15 @@ export function RasikhShowcase() {
     return () => observers.forEach((o) => o.disconnect());
   }, []);
 
-  // Hyper-scroll choreography: pinned desktop chapters, scrubbed watermarks, dual waves & slab wipes
+  // Continuous hyper-scroll choreography across BOTH desktop & mobile
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
 
-      // Shared reduced-motion-safe visual motion on ALL viewports
+      // Shared reduced-motion-safe animations on ALL viewports
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // 1. Self-drawing hero geological contour SVG strata
-        const paths = gsap.utils.toArray<SVGPathElement>(".rasikh-contour-path");
-        paths.forEach((path) => {
+        // 1. Self-drawing hero geological contour strata
+        gsap.utils.toArray<SVGPathElement>(".rasikh-contour-path").forEach((path) => {
           const length = path.getTotalLength();
           gsap.set(path, {
             strokeDasharray: length,
@@ -129,43 +129,40 @@ export function RasikhShowcase() {
           });
         });
 
-        // 2. Hero depth peel (monument surges forward, headline glides left, sunbeam sweeps)
+        // 2. Hero depth peel
         gsap.to(".rasikh-hero-plateau", {
-          y: -76,
-          scale: 1.09,
+          y: -64,
+          scale: 1.07,
           ease: "none",
           scrollTrigger: {
             trigger: "#hero",
             start: "top top",
             end: "bottom top",
-            scrub: 1.1,
-          },
-        });
-
-        gsap.to(".rasikh-hero-copy", {
-          y: -44,
-          opacity: 0.2,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "#hero",
-            start: "top top",
-            end: "85% top",
             scrub: 1,
           },
         });
-
-        gsap.to(".rasikh-hero-sun", {
-          y: 80,
-          scale: 1.16,
+        gsap.to(".rasikh-hero-copy", {
+          y: -28,
+          opacity: 0.65,
           ease: "none",
           scrollTrigger: {
             trigger: "#hero",
             start: "top top",
             end: "bottom top",
-            scrub: 1.4,
+            scrub: 0.4,
           },
         });
-
+        gsap.to(".rasikh-hero-sun", {
+          y: 72,
+          scale: 1.14,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#hero",
+            start: "top top",
+            end: "bottom top",
+            scrub: 1.3,
+          },
+        });
         gsap.to(".rasikh-hero-beam", {
           xPercent: 18,
           opacity: 0.35,
@@ -177,7 +174,6 @@ export function RasikhShowcase() {
             scrub: 1.2,
           },
         });
-
         gsap.to(".rasikh-hero-watermark", {
           xPercent: 18,
           ease: "none",
@@ -189,198 +185,347 @@ export function RasikhShowcase() {
           },
         });
 
-        // 3. Dual-layer opposing horizontal wave transitions
-        gsap.to(".rasikh-wave-back", {
-          xPercent: 4,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "#about",
-            start: "top bottom",
-            end: "top 25%",
-            scrub: 1,
-          },
-        });
-        gsap.to(".rasikh-wave-front", {
-          xPercent: -4,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "#about",
-            start: "top bottom",
-            end: "top 25%",
-            scrub: 1,
-          },
-        });
-        gsap.to(".rasikh-wave-back-bottom", {
-          xPercent: -4,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "#about",
-            start: "bottom bottom",
-            end: "bottom top",
-            scrub: 1,
-          },
-        });
-        gsap.to(".rasikh-wave-front-bottom", {
-          xPercent: 4,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "#about",
-            start: "bottom bottom",
-            end: "bottom top",
-            scrub: 1,
-          },
-        });
-
-        // 4. Quarry yard slab clip-path wipe reveal + internal parallax
+        // 3. Smooth animated sheet transitions (lift + subtle scale instead of heavy color stripes)
         gsap.fromTo(
-          ".rasikh-slab-wipe",
-          { clipPath: "inset(14% 2% 0% 2% round 28px)" },
-          {
-            clipPath: "inset(0% 0% 0% 0% round 28px)",
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".rasikh-slab-wipe",
-              start: "top 88%",
-              end: "top 34%",
-              scrub: 1,
-            },
-          }
-        );
-
-        gsap.to(".rasikh-about-parallax", {
-          yPercent: 12,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "#about",
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 1.2,
-          },
-        });
-
-        gsap.fromTo(
-          ".rasikh-about-card",
-          { y: 28 },
-          {
-            y: -18,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "#about",
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1.2,
-            },
-          }
-        );
-
-        // 5. Forest-basalt monolith arrival
-        gsap.fromTo(
-          ".rasikh-monolith",
-          { y: 36, scale: 0.96 },
+          ".rasikh-stones-stage",
+          { y: 44, scale: 0.965 },
           {
             y: 0,
             scale: 1,
             ease: "power2.out",
             scrollTrigger: {
-              trigger: ".rasikh-monolith",
-              start: "top 92%",
-              end: "top 58%",
+              trigger: "#stones",
+              start: "top bottom",
+              end: "top 18%",
+              scrub: 0.8,
+            },
+          }
+        );
+
+        gsap.fromTo(
+          ".rasikh-process-stage",
+          { y: 44, scale: 0.965 },
+          {
+            y: 0,
+            scale: 1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: "#process",
+              start: "top bottom",
+              end: "top 18%",
+              scrub: 0.8,
+            },
+          }
+        );
+
+        gsap.fromTo(
+          ".rasikh-contact-stage",
+          { y: 42, scale: 0.975 },
+          {
+            y: 0,
+            scale: 1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: "#contact",
+              start: "top bottom",
+              end: "top 35%",
               scrub: 0.9,
             },
           }
         );
 
-        // 6. Panoramic footer hills rise smoothly
+        // 4. Opposing dual-layer wave parallax around About
+        gsap.to(".rasikh-wave-back", {
+          xPercent: 5,
+          ease: "none",
+          scrollTrigger: { trigger: "#about", start: "top bottom", end: "top 20%", scrub: 1 },
+        });
+        gsap.to(".rasikh-wave-front", {
+          xPercent: -5,
+          ease: "none",
+          scrollTrigger: { trigger: "#about", start: "top bottom", end: "top 20%", scrub: 1 },
+        });
+        gsap.to(".rasikh-wave-back-bottom", {
+          xPercent: -5,
+          ease: "none",
+          scrollTrigger: { trigger: "#about", start: "bottom bottom", end: "bottom top", scrub: 1 },
+        });
+        gsap.to(".rasikh-wave-front-bottom", {
+          xPercent: 5,
+          ease: "none",
+          scrollTrigger: { trigger: "#about", start: "bottom bottom", end: "bottom top", scrub: 1 },
+        });
+
+        // 5. About hyper-scroll choreography: watermark + yard wipe + capabilities + Madanapalli sheen + monolith spotlight
         gsap.fromTo(
-          ".rasikh-footer-bg",
-          { yPercent: 8, scale: 1.06 },
+          ".rasikh-about-watermark",
+          { xPercent: 12 },
           {
-            yPercent: -5,
+            xPercent: -14,
+            ease: "none",
+            scrollTrigger: { trigger: "#about", start: "top bottom", end: "bottom top", scrub: 1 },
+          }
+        );
+        gsap.fromTo(
+          ".rasikh-slab-wipe",
+          { clipPath: "inset(16% 6% 0% 6% round 32px)", scale: 0.96 },
+          {
+            clipPath: "inset(0% 0% 0% 0% round 28px)",
             scale: 1,
             ease: "none",
             scrollTrigger: {
-              trigger: "#contact",
-              start: "top bottom",
-              end: "bottom bottom",
-              scrub: 1.2,
+              trigger: ".rasikh-slab-wipe",
+              start: "top 90%",
+              end: "top 30%",
+              scrub: 1,
+            },
+          }
+        );
+        gsap.to(".rasikh-about-parallax", {
+          yPercent: 9,
+          ease: "none",
+          scrollTrigger: { trigger: ".rasikh-slab-wipe", start: "top bottom", end: "bottom top", scrub: 1.1 },
+        });
+        gsap.fromTo(
+          ".rasikh-about-card",
+          { y: 40, scale: 0.97 },
+          {
+            y: -26,
+            scale: 1,
+            ease: "none",
+            scrollTrigger: { trigger: ".rasikh-slab-wipe", start: "top bottom", end: "bottom top", scrub: 1 },
+          }
+        );
+        gsap.fromTo(
+          ".rasikh-cap-item",
+          { x: 26, opacity: 0.25 },
+          {
+            x: 0,
+            opacity: 1,
+            stagger: 0.08,
+            duration: 0.55,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: ".rasikh-cap-grid",
+              start: "top 86%",
+              toggleActions: "play none none none",
             },
           }
         );
 
-        // 7. Gentle horizontal watermark glides
+        // Beat 2: Madanapalli White split parallax + daylight stone gleam sweep
+        gsap.fromTo(
+          ".rasikh-spotlight-shell",
+          { y: 50, scale: 0.95 },
+          {
+            y: 0,
+            scale: 1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: ".rasikh-spotlight-shell",
+              start: "top 92%",
+              end: "top 40%",
+              scrub: 0.9,
+            },
+          }
+        );
+        gsap.to(".rasikh-spotlight-img", {
+          yPercent: 9,
+          scale: 1.05,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".rasikh-spotlight-shell",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1.1,
+          },
+        });
+        gsap.fromTo(
+          ".rasikh-spotlight-gleam",
+          { xPercent: -95, opacity: 0.15 },
+          {
+            xPercent: 95,
+            opacity: 0.9,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".rasikh-spotlight-shell",
+              start: "top 85%",
+              end: "bottom 20%",
+              scrub: 1,
+            },
+          }
+        );
+        gsap.fromTo(
+          ".rasikh-spotlight-copy",
+          { y: 26 },
+          {
+            y: -18,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".rasikh-spotlight-shell",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1,
+            },
+          }
+        );
+
+        // Beat 3: Forest-basalt monolith scrubbed brass rail + radial drift + active step 01 -> 02 -> 03
+        gsap.fromTo(
+          ".rasikh-monolith",
+          { y: 40, scale: 0.95 },
+          {
+            y: 0,
+            scale: 1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: ".rasikh-commitments-track",
+              start: "top 92%",
+              end: "top 48%",
+              scrub: 0.85,
+            },
+          }
+        );
+        gsap.fromTo(
+          ".rasikh-monolith-glow",
+          { xPercent: -35, yPercent: 15 },
+          {
+            xPercent: 25,
+            yPercent: -15,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".rasikh-commitments-track",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1,
+            },
+          }
+        );
+        gsap.fromTo(
+          ".rasikh-monolith-progress",
+          { scaleX: 0.25 },
+          {
+            scaleX: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".rasikh-commitments-track",
+              start: "top 70%",
+              end: "bottom 35%",
+              scrub: 0.5,
+              onUpdate: (self) => {
+                const nextIdx = Math.min(
+                  MONOLITH_COMMITMENTS.length - 1,
+                  Math.floor(self.progress * MONOLITH_COMMITMENTS.length)
+                );
+                setActiveCommitmentIdx((prev) => (prev === nextIdx ? prev : nextIdx));
+              },
+            },
+          }
+        );
+
+        gsap.utils.toArray<HTMLElement>(".rasikh-reveal").forEach((el) => {
+          gsap.fromTo(
+            el,
+            { y: 26, opacity: 0.2 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.72,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: el,
+                start: "top 90%",
+                toggleActions: "play none none none",
+              },
+            }
+          );
+        });
+
+        // 7. Panoramic footer hills + background watermarks
+        gsap.fromTo(
+          ".rasikh-footer-bg",
+          { yPercent: 10, scale: 1.07 },
+          {
+            yPercent: -4,
+            scale: 1,
+            ease: "none",
+            scrollTrigger: { trigger: "#contact", start: "top bottom", end: "bottom bottom", scrub: 1.1 },
+          }
+        );
         gsap.fromTo(
           ".rasikh-stones-watermark",
           { xPercent: -8 },
           {
             xPercent: 10,
             ease: "none",
-            scrollTrigger: {
-              trigger: "#stones",
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1,
-            },
+            scrollTrigger: { trigger: "#stones", start: "top bottom", end: "bottom top", scrub: 1 },
           }
         );
-
         gsap.fromTo(
           ".rasikh-process-watermark",
           { xPercent: 8 },
           {
             xPercent: -10,
             ease: "none",
-            scrollTrigger: {
-              trigger: "#process",
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1,
-            },
+            scrollTrigger: { trigger: "#process", start: "top bottom", end: "bottom top", scrub: 1 },
           }
         );
       });
 
-      // Mobile scroll energy (no pin traps on touch screens, buttery scrubbed motion!)
+      // MOBILE continuous hyper-scroll powered by native CSS position: sticky + ScrollTrigger progress!
+      // Zero pin-trap jitter on iOS/Android touch momentum.
       mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(
-          ".rasikh-process-cube",
-          { rotate: -10, scale: 0.92, y: 12 },
-          {
-            rotate: 12,
-            scale: 1.06,
-            y: -10,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "#process",
-              start: "top 85%",
-              end: "bottom 20%",
-              scrub: 1,
-            },
-          }
-        );
-
-        gsap.fromTo(
-          ".rasikh-process-orbit-svg",
-          { rotate: -18 },
-          {
-            rotate: 36,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "#process",
-              start: "top 85%",
-              end: "bottom 20%",
-              scrub: 1,
-            },
-          }
-        );
-      });
-
-      // Desktop-only PINNED HYPER-SCROLL CHAPTERS (keeps touch scrolling free on mobile!)
-      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-        // Pinned Chapter 1: Stone Deck auto-flips Jet Black -> Kuppam Green -> Black Galaxy
         ScrollTrigger.create({
           trigger: "#stones",
           start: "top top",
-          end: "+=135%",
+          end: "bottom bottom",
+          scrub: true,
+          onUpdate: (self) => {
+            const nextIdx = Math.min(
+              STONE_SPECIMENS.length - 1,
+              Math.floor(self.progress * STONE_SPECIMENS.length)
+            );
+            setActiveStoneIdx((prev) => (prev === nextIdx ? prev : nextIdx));
+          },
+        });
+
+        const mobileProcessTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: "#process",
+            start: "top top",
+            end: "bottom bottom",
+            scrub: true,
+            onUpdate: (self) => {
+              const nextIdx = Math.min(
+                PROCESS_STAGES.length - 1,
+                Math.floor(self.progress * PROCESS_STAGES.length)
+              );
+              setActiveProcessIdx((prev) => (prev === nextIdx ? prev : nextIdx));
+            },
+          },
+        });
+
+        mobileProcessTl
+          .fromTo(
+            ".rasikh-process-cube",
+            { rotate: -10, scale: 0.92 },
+            { rotate: 14, scale: 1.06, ease: "none" },
+            0
+          )
+          .fromTo(
+            ".rasikh-process-orbit-svg",
+            { rotate: -20 },
+            { rotate: 42, ease: "none" },
+            0
+          );
+      });
+
+      // DESKTOP pinned hyper-scroll chapters
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+        ScrollTrigger.create({
+          trigger: "#stones",
+          start: "top top",
+          end: "+=145%",
           pin: true,
           scrub: 0.6,
           anticipatePin: 1,
@@ -393,7 +538,6 @@ export function RasikhShowcase() {
           },
         });
 
-        // Pinned Chapter 2: Process Cube rotates & advances stages 01 -> 02 -> 03 -> 04
         const processTl = gsap.timeline({
           scrollTrigger: {
             trigger: "#process",
@@ -435,6 +579,13 @@ export function RasikhShowcase() {
   return (
     <MotionConfig reducedMotion="user">
       <div ref={containerRef} className="relative">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-full focus:bg-[#1E3021] focus:px-4 focus:py-2 focus:text-[13px] focus:font-semibold focus:text-[#F6F7F2] focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
+
         <PageCurtain />
 
         <TopNav
@@ -445,7 +596,7 @@ export function RasikhShowcase() {
 
         <ChapterRail activeSection={activeSection} onNavigate={scrollTo} />
 
-        <main>
+        <main id="main-content">
           <HeroSection
             onExploreStones={() => scrollTo("stones")}
             onOpenWhatsApp={() => openWhatsApp()}
@@ -457,7 +608,17 @@ export function RasikhShowcase() {
             onEnquireStone={(stoneName) => openWhatsApp(stoneName)}
           />
 
-          <AboutWaveSection onJumpProcess={() => scrollTo("process")} />
+          <AboutWaveSection
+            activeCommitmentIdx={activeCommitmentIdx}
+            onChangeCommitmentIdx={setActiveCommitmentIdx}
+            onJumpProcess={() => scrollTo("process")}
+            onEnquireMadanapalli={() =>
+              openWhatsApp(
+                MADANAPALLI_SPOTLIGHT.whatsappPreset,
+                MADANAPALLI_SPOTLIGHT.whatsappNotes
+              )
+            }
+          />
 
           <ProcessOrbitSection
             activeIdx={activeProcessIdx}

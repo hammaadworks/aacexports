@@ -39,9 +39,9 @@ export function FooterPanoramaSection({
   return (
     <footer
       id="contact"
-      className="relative overflow-hidden bg-[#F6F7F2] pt-24 sm:pt-32 lg:pt-36"
+      className="relative overflow-hidden bg-[#F6F7F2] pt-16 sm:pt-24 lg:pt-28"
     >
-      <div className="relative min-h-[480px] sm:min-h-[560px] lg:min-h-[620px] flex flex-col justify-between">
+      <div className="rasikh-contact-stage relative min-h-[480px] sm:min-h-[560px] lg:min-h-[620px] flex flex-col justify-between will-change-transform">
         <div
           className="absolute inset-0 pointer-events-none select-none overflow-hidden"
           aria-hidden="true"
@@ -77,14 +77,14 @@ export function FooterPanoramaSection({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="rasikh-display font-extrabold text-[#141A16] text-[clamp(2.35rem,5.4vw,4.1rem)] leading-[1.0] tracking-[-0.035em]"
+            className="rasikh-display font-extrabold text-[#141A16] text-[clamp(2.15rem,5vw,3.75rem)] leading-[1.02] tracking-[-0.035em]"
           >
-            Ready to source <span className="text-[#4C6B46]">real stone?</span>
+            Granite took millions of years.{" "}
+            <span className="text-[#4C6B46]">Your quote won&apos;t.</span>
           </motion.h2>
 
-          <p className="mt-4 text-[15px] sm:text-[16.5px] text-[#3E4941] max-w-[42ch] mx-auto leading-relaxed">
-            Send your granite variety, finish, and port. We reply directly on
-            WhatsApp.
+          <p className="mt-4 text-[15px] sm:text-[16.5px] text-[#3E4941] max-w-[40ch] mx-auto leading-relaxed">
+            Send variety, finish, and port. Reply lands on WhatsApp.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

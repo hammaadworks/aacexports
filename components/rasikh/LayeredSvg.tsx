@@ -20,49 +20,75 @@ export function HeroContourStrata({ className = "" }: { className?: string }) {
         className="rasikh-contour-path"
         d="M-40 610C180 540 310 680 560 580C810 480 940 310 1200 340C1340 356 1420 290 1490 250"
         stroke="#7D9674"
-        strokeOpacity="0.26"
+        strokeOpacity="0.24"
         strokeWidth="1.5"
       />
       <path
         className="rasikh-contour-path"
         d="M-60 660C200 585 360 725 615 620C870 515 995 360 1240 385C1375 398 1440 340 1500 305"
         stroke="#7D9674"
-        strokeOpacity="0.2"
+        strokeOpacity="0.18"
         strokeWidth="1.25"
       />
       <path
         className="rasikh-contour-path"
         d="M-80 715C210 645 415 765 675 660C935 555 1045 415 1295 435C1405 444 1465 395 1510 360"
         stroke="#B9914A"
-        strokeOpacity="0.24"
-        strokeWidth="1.15"
+        strokeOpacity="0.2"
+        strokeWidth="1.1"
       />
       <path
         className="rasikh-contour-path"
         d="M700 -20C760 120 910 190 1070 140C1230 90 1350 155 1480 120"
         stroke="#7D9674"
-        strokeOpacity="0.2"
-        strokeWidth="1.15"
+        strokeOpacity="0.18"
+        strokeWidth="1.1"
       />
       <path
         className="rasikh-contour-path"
         d="M780 -30C845 100 980 160 1125 110C1270 60 1380 120 1500 90"
         stroke="#B9914A"
-        strokeOpacity="0.18"
-        strokeWidth="1.05"
+        strokeOpacity="0.16"
+        strokeWidth="1"
       />
-      <g opacity="0.34" stroke="#4C6B46" strokeWidth="1.1">
-        <path d="M128 210V226M120 218H136" />
-        <path d="M1312 184V198M1305 191H1319" />
-        <path d="M644 686V700M637 693H651" />
-      </g>
     </svg>
   );
 }
 
 /**
- * Dual-layer parallax organic wave transition (TOP of sage color block).
- * Back & front strata drift at opposing horizontal speeds under GSAP scroll scrub.
+ * Subtle sunlit hairline wave leading gently out of Hero into Stones.
+ */
+export function HeroStrataWave({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 1440 84"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      className={`block w-full h-[38px] sm:h-[58px] lg:h-[76px] ${className}`}
+    >
+      <path
+        className="rasikh-strata-back"
+        d="M0 44C240 8 465 8 720 40C975 72 1200 72 1440 28"
+        stroke="#7D9674"
+        strokeOpacity="0.22"
+        strokeWidth="1.25"
+      />
+      <path
+        className="rasikh-strata-front"
+        d="M0 64C275 30 505 26 740 52C985 80 1215 74 1440 42"
+        stroke="#B9914A"
+        strokeOpacity="0.2"
+        strokeWidth="1"
+        strokeDasharray="4 7"
+      />
+    </svg>
+  );
+}
+
+/**
+ * Original whisper-light dual-layer parallax wave transition (TOP of About sage wash).
  */
 export function OrganicWaveTop({
   fill = "#E4ECE0",
@@ -72,14 +98,15 @@ export function OrganicWaveTop({
   backFill?: string;
 }) {
   return (
-    <div className="relative w-full overflow-hidden -mb-px bg-[#EFF2EA] leading-none">
-      {/* Rear parallax strata wave */}
+    <div
+      className="relative w-full overflow-hidden -mb-px bg-[#EFF2EA] leading-none"
+      aria-hidden="true"
+    >
       <svg
         viewBox="0 0 1600 130"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="none"
-        aria-hidden="true"
         className="rasikh-wave-back block w-[112%] -ml-[6%] h-[62px] sm:h-[90px] lg:h-[116px]"
       >
         <path
@@ -88,13 +115,11 @@ export function OrganicWaveTop({
         />
       </svg>
 
-      {/* Foreground main sage wave */}
       <svg
         viewBox="0 0 1600 120"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="none"
-        aria-hidden="true"
         className="rasikh-wave-front absolute bottom-0 left-0 block w-[112%] -ml-[6%] h-[50px] sm:h-[74px] lg:h-[96px]"
       >
         <path
@@ -107,7 +132,7 @@ export function OrganicWaveTop({
 }
 
 /**
- * Dual-layer parallax organic wave transition (BOTTOM of sage color block).
+ * Original whisper-light dual-layer parallax wave transition (BOTTOM of About sage wash).
  */
 export function OrganicWaveBottom({
   fill = "#E4ECE0",
@@ -117,14 +142,15 @@ export function OrganicWaveBottom({
   backFill?: string;
 }) {
   return (
-    <div className="relative w-full overflow-hidden -mt-px bg-[#F6F7F2] leading-none">
-      {/* Rear parallax strata wave */}
+    <div
+      className="relative w-full overflow-hidden -mt-px bg-[#F6F7F2] leading-none"
+      aria-hidden="true"
+    >
       <svg
         viewBox="0 0 1600 130"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="none"
-        aria-hidden="true"
         className="rasikh-wave-back-bottom block w-[112%] -ml-[6%] h-[62px] sm:h-[90px] lg:h-[116px]"
       >
         <path
@@ -133,13 +159,11 @@ export function OrganicWaveBottom({
         />
       </svg>
 
-      {/* Foreground main sage wave */}
       <svg
         viewBox="0 0 1600 120"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="none"
-        aria-hidden="true"
         className="rasikh-wave-front-bottom absolute top-0 left-0 block w-[112%] -ml-[6%] h-[50px] sm:h-[74px] lg:h-[96px]"
       >
         <path
@@ -148,35 +172,5 @@ export function OrganicWaveBottom({
         />
       </svg>
     </div>
-  );
-}
-
-/**
- * Crisp topographic divider curve leading cleanly from Hero into Limestone Stone Band.
- */
-export function HeroStrataWave({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 1440 84"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-      className={`block w-full h-[40px] sm:h-[60px] lg:h-[78px] ${className}`}
-    >
-      <path
-        d="M0 44C240 8 465 8 720 40C975 72 1200 72 1440 28"
-        stroke="#7D9674"
-        strokeOpacity="0.24"
-        strokeWidth="1.25"
-      />
-      <path
-        d="M0 64C275 30 505 26 740 52C985 80 1215 74 1440 42"
-        stroke="#B9914A"
-        strokeOpacity="0.2"
-        strokeWidth="1"
-        strokeDasharray="4 7"
-      />
-    </svg>
   );
 }
