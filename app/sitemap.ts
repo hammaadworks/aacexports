@@ -7,7 +7,6 @@ const BASE_URL = "https://aacexports.in";
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     { path: "/", priority: 1.0, changeFrequency: "weekly" as const },
-    { path: "/rasikh", priority: 0.95, changeFrequency: "weekly" as const },
     { path: "/verticals/general", priority: 0.7, changeFrequency: "monthly" as const },
     { path: "/verticals/food", priority: 0.7, changeFrequency: "monthly" as const },
     { path: "/verticals/powder", priority: 0.7, changeFrequency: "monthly" as const },
