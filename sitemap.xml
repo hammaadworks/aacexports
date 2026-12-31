@@ -6,11 +6,6 @@
 <priority>1</priority>
 </url>
 <url>
-<loc>https://aacexports.in/rasikh</loc>
-<changefreq>weekly</changefreq>
-<priority>0.95</priority>
-</url>
-<url>
 <loc>https://aacexports.in/verticals/general</loc>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
